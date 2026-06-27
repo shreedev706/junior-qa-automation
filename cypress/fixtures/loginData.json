@@ -1,0 +1,5 @@
+{
+  "invalidEmail": "notregistered@example.com",
+  "invalidPassword": "WrongPassword@999",
+  "sqlInjectionEmail": "admin@test.com' OR '1'='1' --"
+}
