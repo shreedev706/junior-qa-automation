@@ -1,15 +1,4 @@
-/**
- * commands.js
- * Custom Cypress commands available globally across all spec files.
- */
 
-/**
- * cy.login()
- * Performs a full sign-in using credentials from cypress.env.json.
- * Use this in any future test file that requires an authenticated session.
- *
- * Usage: cy.login()
- */
 Cypress.Commands.add("login", () => {
   const email = Cypress.env("email");
   const password = Cypress.env("password");

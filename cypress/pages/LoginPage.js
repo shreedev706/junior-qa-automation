@@ -1,17 +1,7 @@
-/**
- * LoginPage.js
- * Page Object Model for the WiseAdmit ApplyNow sign-in page.
- * URL: https://www.wiseadmit.io/applynow
- *
- * Flow:
- *   1. Enter email → click Login → password field appears (no URL change)
- *   2. Enter password → click Login → redirects to /dashboard
- */
+
 
 class LoginPage {
-  // ---------------------------------------------------------------------------
-  // Selectors
-  // ---------------------------------------------------------------------------
+ 
 
   emailInput() {
     return cy.get('input[name="email"]');
@@ -21,25 +11,22 @@ class LoginPage {
     return cy.get('input[name="password"]');
   }
 
-  // Same button is reused for both step 1 (continue) and step 2 (submit)
+
   loginButton() {
     return cy.get('button[type="submit"]');
   }
 
-  // Error shown when email is not registered — "Failed to get student"
+
   invalidEmailError() {
     return cy.contains("Failed to get student");
   }
 
-  // Error shown when password is wrong — capital C confirmed via manual testing
+
   invalidCredentialError() {
     return cy.contains("Invalid Credentials");
   }
 
-  // ---------------------------------------------------------------------------
-  // Actions
-  // ---------------------------------------------------------------------------
-
+  
   visit() {
     cy.visit("/applynow");
   }

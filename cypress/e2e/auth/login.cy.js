@@ -1,15 +1,4 @@
-/**
- * login.cy.js
- * Sign-In automation suite for WiseAdmit ApplyNow.
- *
- * Test Cases:
- *   TC01 — Valid credentials → successful login
- *   TC02 — Invalid (unregistered) email → error message
- *   TC03 — Valid email + wrong password → error message
- *   TC04 — Empty email → login button disabled
- *   TC05 — Empty password → login button disabled
- *   TC06 — SQL injection in email → error message
- */
+
 
 import LoginPage from "../../pages/LoginPage";
 import DashboardPage from "../../pages/DashboardPage";
@@ -20,8 +9,7 @@ const dashboardPage = new DashboardPage();
 describe("WiseAdmit Sign-In", () => {
   let data;
 
-  // Load fixture data AND visit page before each test
-  // Using beforeEach (not before) ensures fixture data is available in every test
+
   beforeEach(() => {
     cy.fixture("loginData").then((fixtureData) => {
       data = fixtureData;
@@ -80,15 +68,7 @@ describe("WiseAdmit Sign-In", () => {
     loginPage.loginButton().should("be.disabled");
   });
 
-  // ---------------------------------------------------------------------------
-  // TC06 — Negative: SQL injection in email field should not bypass auth
-  // ---------------------------------------------------------------------------
-  // TC06 — Negative: malformed/script injection in email field
-  // TC06 — Negative: malformed/script injection in email field
-  // TC06 — Negative: malformed/script injection in email field
-  // TC06 — Negative: malformed/script injection in email field
-  // TC06 — Negative: malformed/script injection in email field
-  // TC06 — Negative: XSS/script injection should not submit the form
+
   it("TC06: should not proceed with script injection in email field", () => {
     loginPage.enterEmail("<script>alert('xss')</script>");
     loginPage.loginButton().click();
